@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>المؤسسة الوطنية للنفط</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="logo">
+      <img id="site-logo" src="img/logo1.png" alt="Logo">
+      <div class="title-logo" id="company-name">المـؤسسـة الـوطـنيـة للنفـط<br><small style="opacity:.85">National Oil Corporation</small></div>
+    </div>
+
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-label="فتح القائمة">
+      <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+
+    <ul class="nav-links" id="navLinks" role="menu">
+      <li class="has-dropdown" data-has="true" id="nav-itm">
+        <a href="#" class="dd-toggle">عن المؤسسة <span class="chev">﹀</span></a>
+        <div class="dropdown" role="menu">
+          <a href="https://noc.ly/about-noc/">عن المؤسسة</a>
+          <a href="https://noc.ly/noc-strategy/">استراتيجية المؤسسة</a>
+          <a href="https://noc.ly/companies-subsidiaries/">الشركات التابعة</a>
+          <a href="https://noc.ly/leadership/">مجلس الادارة</a>
+          <a href="https://noc.ly/reports/">التقارير</a>
+          <a href="https://noc.ly/jobs">الوضائف</a>
+        </div>
+      </li>
+
+      <li class="has-dropdown" data-has="true" id="nav-itm">
+        <a href="#" class="dd-toggle">الاعمال<span class="chev">﹀</span></a>
+        <div class="dropdown" role="menu">
+          <a href="https://noc.ly/business/">اعمال المؤسسة</a>
+          <a href="https://noc.ly/think-tomorrow/">نفكر بالغد</a>
+          <a href="https://noc.ly/partnerships/">الشركات</a>
+          <a href="https://noc.ly/contact/">مسؤولية مجتمعية</a>
+          <a href="https://noc.ly/tenders/">العطاءات</a>
+          <a href="#">نظام التسجيل</a>
+        </div>
+      </li>
+      <li id="nav-itm"><a href="#https://noc.ly/media/">الاخبار</a></li>
+      <li id="nav-itm"><a href="#https://noc.ly/contact/">تواصل معنا</a></li>
+      <li><a href="#"><img src="img/cropped_circle_image.png" alt="" style="width: 30px;"></a></li>
+      <li><a href="#"><img src="img/11zon_cropped.png" alt="" style="width: 30px;"></a></li>
+    </ul>
+  </nav>
+
+  <main class="page-wrap">
+    <section class="panel" aria-labelledby="formTitle">
+      <div class="logo-section" style="text-align:center; margin-bottom:8px">
+        <img src="img/logo1.png" alt="شعار" style="width:60px; height:60px; display:block; margin:0 auto 8px auto">
+        <h2 id="formTitle">شركة الوقود الوطنية</h2>
+      </div>
+
+      <form>
+        <div class="form-grid">
+          <div>
+            <label for="fullname">الاسم الكامل</label>
+            <input id="fullname" name="fullname" type="text" required placeholder="أدخل اسمك">
+          </div>
+
+          <div>
+            <label for="phone">رقم الهاتف</label>
+            <input id="phone" name="phone" type="tel" pattern="[0-9]{10}" placeholder="09XXXXXXXX" required>
+          </div>
+
+          <div>
+            <label for="nid">الرقم الوطني</label>
+            <input id="nid" name="nid" type="number" required placeholder="أدخل رقمك الوطني">
+          </div>
+
+          <div>
+            <label for="plate">رقم لوحة السيارة</label>
+            <input id="plate" name="plate" type="text" required placeholder="أدخل رقم اللوحة">
+          </div>
+
+          <div class="full">
+            <label for="res">شهادة الإقامة</label>
+            <input id="res" name="res" type="file" accept="image/*" required>
+          </div>
+
+          <div class="full">
+            <label for="imgs">رفع صورتين</label>
+            <input id="imgs" name="imgs" type="file" accept="image/*" multiple required>
+          </div>
+
+          <div class="full">
+            <label for="fuel">نوع الوقود</label>
+            <select id="fuel" required>
+              <option value="" disabled selected>اختر نوع الوقود</option>
+              <option>بنزين</option>
+              <option>ديزل</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit">إرسال البيانات</button>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    (function(){
+      const menuBtn = document.getElementById('menuBtn');
+      const navLinks = document.getElementById('navLinks');
+      const navbar = document.getElementById('navbar');
+      const siteLogo = document.getElementById('site-logo');
+      const companyName = document.getElementById('company-name');
+      const originalLogo = "img/logo1.png";
+      const newLogo = "img/logo.png"; // شعار فارغ - أضف شعارك لاحقًا
+
+      function openMenu(){
+        navLinks.classList.add('open');
+        menuBtn.classList.add('active');
+        navbar.classList.add('open');
+        menuBtn.setAttribute('aria-expanded','true');
+
+        // تغيير اللون والشعار للشاشات الصغيرة
+        if (window.innerWidth <= 900) {
+          if(newLogo !== "") siteLogo.src = newLogo;
+          companyName.style.color = "#000";
+        }
+      }
+      function closeMenu(){
+        navLinks.classList.remove('open');
+        menuBtn.classList.remove('active');
+        navbar.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded','false');
+
+        // استرجاع اللون والشعار
+        if (window.innerWidth <= 900) {
+          siteLogo.src = originalLogo;
+          companyName.style.color = "#fff";
+        }
+      }
+      function toggleMenu(){
+        if(navLinks.classList.contains('open')) closeMenu(); else openMenu();
+      }
+
+      menuBtn.addEventListener('click', function(e){
+        e.stopPropagation();
+        toggleMenu();
+      });
+
+      // إغلاق القائمة عند الضغط خارجها
+      document.addEventListener('click', function(e){
+        if(window.innerWidth <= 900 && navLinks.classList.contains('open')){
+          if(!navLinks.contains(e.target) && !menuBtn.contains(e.target)){
+            closeMenu();
+          }
+        }
+      });
+
+      // تشغيل القوائم الفرعية على الموبايل
+      const ddToggles = document.querySelectorAll('.has-dropdown .dd-toggle');
+      ddToggles.forEach(function(toggle){
+        toggle.addEventListener('click', function(e){
+          if(window.innerWidth <= 900){
+            e.preventDefault();
+            const parent = this.parentElement;
+            const dd = parent.querySelector('.dropdown');
+            const isVisible = dd.style.display === 'block';
+            document.querySelectorAll('.nav-links .dropdown').forEach(d=>{ d.style.display = 'none' });
+            if(!isVisible){ dd.style.display = 'block'; parent.querySelector('.chev').style.transform = 'rotate(180deg)'; }
+            else{ dd.style.display = 'none'; parent.querySelector('.chev').style.transform = 'rotate(0deg)'; }
+          }
+        });
+      });
+
+      // إعادة ضبط عند تكبير الشاشة
+      window.addEventListener('resize', function(){
+        if(window.innerWidth > 900){
+          document.querySelectorAll('.nav-links .dropdown').forEach(d=>{ d.style.display = '' });
+          companyName.style.color = "#fff";
+          siteLogo.src = originalLogo;
+          closeMenu();
+        }
+      });
+
+      // تغيير لون الناف بار عند التمرير
+      window.addEventListener('scroll', function(){
+        if(window.scrollY > 20) navbar.classList.add('scrolled'); else navbar.classList.remove('scrolled');
+      });
+    })();
+  </script>
+</body>
+</html>
